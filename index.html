@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hello Bubu 🥺💖</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧸</text></svg>">
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts: handwritten + cute display + body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Nunito:ital,wght@0,300;0,400;0,600;1,400&family=Pacifico&display=swap"
+    rel="stylesheet" />
+</head>
+
+<body class="light-mode">
+
+  <!-- ============================================================
+       LOADING SCREEN
+  ============================================================ -->
+  <div id="loading-screen">
+    <div class="loading-heart-wrapper">
+      <div class="loading-big-heart">💖</div>
+      <p class="loading-text">Loading love…</p>
+      <div class="loading-dots"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       CURSOR TRAIL CONTAINER
+  ============================================================ -->
+  <div id="cursor-trail"></div>
+
+  <!-- ============================================================
+       FLOATING UI CONTROLS
+  ============================================================ -->
+  <div class="ui-controls">
+    <button id="music-toggle" class="ctrl-btn" title="Toggle music">🎵</button>
+    <button id="theme-toggle" class="ctrl-btn" title="Toggle theme">🌙</button>
+  </div>
+
+  <!-- Hidden audio element -->
+  <audio id="bg-music" loop>
+    <!-- Using a royalty-free lo-fi tone via Web Audio API fallback -->
+  </audio>
+
+  <!-- ============================================================
+       SECTION 1 — HERO
+  ============================================================ -->
+  <section id="hero">
+    <!-- Animated background elements -->
+    <div class="bg-layer">
+      <div class="cloud" style="--d:0s;--y:15%;--x:5%">☁️</div>
+      <div class="cloud" style="--d:4s;--y:30%;--x:85%">☁️</div>
+      <div class="cloud" style="--d:8s;--y:60%;--x:10%">☁️</div>
+      <div class="cloud" style="--d:2s;--y:75%;--x:75%">☁️</div>
+
+      <!-- Floating stars -->
+      <div class="star" style="--d:0s; top:8%; left:20%">✦</div>
+      <div class="star" style="--d:1.5s; top:20%; left:70%">✦</div>
+      <div class="star" style="--d:3s; top:50%; left:90%">✦</div>
+      <div class="star" style="--d:2s; top:80%; left:40%">✦</div>
+      <div class="star" style="--d:0.5s; top:90%; left:10%">✦</div>
+
+      <!-- Floating hearts background -->
+      <div class="bg-heart" style="--d:0s; top:10%; left:30%">💗</div>
+      <div class="bg-heart" style="--d:3s; top:40%; left:60%">💕</div>
+      <div class="bg-heart" style="--d:6s; top:70%; left:15%">💗</div>
+      <div class="bg-heart" style="--d:1.5s; top:85%; left:80%">💕</div>
+    </div>
+
+    <!-- Hero center card -->
+    <div class="hero-center">
+      <!-- SVG Couple Illustration -->
+      <div class="couple-illustration">
+        <svg viewBox="0 0 340 240" xmlns="http://www.w3.org/2000/svg" class="couple-svg">
+          <!-- Girl character (Bubu) - left, arms crossed, slightly turned away, pouty -->
+          <g class="char-girl">
+            <!-- Body -->
+            <ellipse cx="100" cy="175" rx="28" ry="35" fill="#F9C5D5" />
+            <!-- Dress details -->
+            <path d="M72 185 Q100 210 128 185" fill="#F7A8C4" opacity="0.6" />
+            <!-- Neck -->
+            <rect x="93" y="145" width="14" height="18" rx="6" fill="#FDDDB0" />
+            <!-- Head -->
+            <circle cx="100" cy="128" r="32" fill="#FDDDB0" />
+            <!-- Hair -->
+            <ellipse cx="100" cy="103" rx="34" ry="16" fill="#A0522D" />
+            <path d="M68 110 Q60 125 65 145" stroke="#A0522D" stroke-width="10" fill="none" stroke-linecap="round" />
+            <path d="M132 110 Q140 125 135 145" stroke="#A0522D" stroke-width="10" fill="none" stroke-linecap="round" />
+            <path d="M68 105 Q100 88 132 105" fill="#A0522D" />
+            <!-- Cute hair clip -->
+            <circle cx="80" cy="102" r="5" fill="#FF8FAB" />
+            <circle cx="80" cy="102" r="3" fill="#FFB3C6" />
+            <!-- Eyes - looking away, slightly squinting (annoyed) -->
+            <ellipse cx="89" cy="128" rx="5" ry="6" fill="white" />
+            <ellipse cx="111" cy="128" rx="5" ry="6" fill="white" />
+            <circle cx="87" cy="130" r="3.5" fill="#5D4037" />
+            <circle cx="109" cy="130" r="3.5" fill="#5D4037" />
+            <circle cx="86" cy="129" r="1.2" fill="white" />
+            <circle cx="108" cy="129" r="1.2" fill="white" />
+            <!-- Angry/pouty eyebrows -->
+            <path d="M83 120 Q89 116 95 120" stroke="#A0522D" stroke-width="2.5" fill="none" stroke-linecap="round" />
+            <path d="M105 120 Q111 116 117 120" stroke="#A0522D" stroke-width="2.5" fill="none"
+              stroke-linecap="round" />
+            <!-- Pouty mouth -->
+            <path d="M92 143 Q100 140 108 143" stroke="#E07070" stroke-width="2" fill="none" stroke-linecap="round" />
+            <!-- Rosy cheeks -->
+            <ellipse cx="83" cy="137" rx="7" ry="4" fill="#FFB3C6" opacity="0.6" />
+            <ellipse cx="117" cy="137" rx="7" ry="4" fill="#FFB3C6" opacity="0.6" />
+            <!-- Arms crossed -->
+            <path d="M72 170 Q80 162 95 168 Q105 172 120 165" stroke="#FDDDB0" stroke-width="11" fill="none"
+              stroke-linecap="round" />
+            <path d="M128 170 Q120 162 105 168" stroke="#FDDDB0" stroke-width="11" fill="none" stroke-linecap="round" />
+            <!-- Tiny tear on cheek -->
+            <ellipse cx="83" cy="145" rx="2" ry="3" fill="#AED6F1" opacity="0.8" class="girl-tear" />
+            <!-- Anger puff -->
+            <text x="50" y="100" font-size="18" class="anger-puff">💢</text>
+          </g>
+
+          <!-- Boy character (Dudu) - right, reaching out, pleading -->
+          <g class="char-boy">
+            <!-- Body -->
+            <ellipse cx="240" cy="175" rx="28" ry="35" fill="#B3D9F7" />
+            <!-- Shirt details -->
+            <path d="M212 185 Q240 205 268 185" fill="#89C4EE" opacity="0.6" />
+            <!-- Neck -->
+            <rect x="233" y="145" width="14" height="18" rx="6" fill="#FDDDB0" />
+            <!-- Head -->
+            <circle cx="240" cy="128" r="32" fill="#FDDDB0" />
+            <!-- Hair - messy boyish -->
+            <ellipse cx="240" cy="103" rx="34" ry="16" fill="#4A3728" />
+            <path d="M208 110 Q200 125 205 145" stroke="#4A3728" stroke-width="10" fill="none" stroke-linecap="round" />
+            <path d="M272 110 Q280 125 275 145" stroke="#4A3728" stroke-width="10" fill="none" stroke-linecap="round" />
+            <path d="M208 105 Q240 88 272 105" fill="#4A3728" />
+            <!-- Messy hair tufts -->
+            <path d="M225 93 Q228 84 233 90" stroke="#4A3728" stroke-width="5" fill="none" stroke-linecap="round" />
+            <path d="M240 90 Q243 81 248 88" stroke="#4A3728" stroke-width="5" fill="none" stroke-linecap="round" />
+            <!-- Eyes - puppy eyes, wide, pleading -->
+            <ellipse cx="229" cy="127" rx="6" ry="7" fill="white" />
+            <ellipse cx="251" cy="127" rx="6" ry="7" fill="white" />
+            <circle cx="230" cy="129" r="4" fill="#5D4037" />
+            <circle cx="252" cy="129" r="4" fill="#5D4037" />
+            <circle cx="229" cy="127" r="1.5" fill="white" />
+            <circle cx="251" cy="127" r="1.5" fill="white" />
+            <!-- Sad puppy brows -->
+            <path d="M223 118 Q229 122 235 118" stroke="#4A3728" stroke-width="2.5" fill="none"
+              stroke-linecap="round" />
+            <path d="M245 118 Q251 122 257 118" stroke="#4A3728" stroke-width="2.5" fill="none"
+              stroke-linecap="round" />
+            <!-- Wavy sad mouth -->
+            <path d="M232 143 Q240 148 248 143" stroke="#C0776A" stroke-width="2" fill="none" stroke-linecap="round" />
+            <!-- Rosy cheeks -->
+            <ellipse cx="222" cy="136" rx="7" ry="4" fill="#FFB3C6" opacity="0.5" />
+            <ellipse cx="258" cy="136" rx="7" ry="4" fill="#FFB3C6" opacity="0.5" />
+            <!-- Sweat drop (nervous) -->
+            <ellipse cx="270" cy="112" rx="3" ry="4" fill="#AED6F1" opacity="0.9" />
+            <!-- Arms reaching out toward girl -->
+            <path d="M212 165 Q195 155 178 160" stroke="#FDDDB0" stroke-width="11" fill="none" stroke-linecap="round" />
+            <path d="M268 165 Q268 155 268 165" stroke="#FDDDB0" stroke-width="11" fill="none" stroke-linecap="round" />
+            <!-- Phone in hand -->
+            <rect x="265" y="158" width="18" height="28" rx="5" fill="#555" opacity="0.8" />
+            <rect x="267" y="161" width="14" height="20" rx="3" fill="#87CEEB" opacity="0.7" />
+            <circle cx="274" cy="183" r="2" fill="#999" />
+            <!-- Phone screen heart -->
+            <text x="268" y="175" font-size="9" fill="#FF6B9D">💖</text>
+          </g>
+
+          <!-- Floating hearts between them -->
+          <text x="163" y="140" font-size="16" class="float-h1">💗</text>
+          <text x="155" y="170" font-size="10" class="float-h2" opacity="0.6">💕</text>
+          <text x="170" y="110" font-size="12" class="float-h3">💫</text>
+
+          <!-- Ground / shadow -->
+          <ellipse cx="100" cy="215" rx="38" ry="8" fill="#E8B4C8" opacity="0.3" />
+          <ellipse cx="240" cy="215" rx="38" ry="8" fill="#B3D9F7" opacity="0.3" />
+
+          <!-- Doodle stars around -->
+          <text x="25" y="85" font-size="12" fill="#FFD700" opacity="0.7">✨</text>
+          <text x="295" y="75" font-size="12" fill="#FFD700" opacity="0.7">✨</text>
+          <text x="310" y="180" font-size="10" fill="#FFB3C6" opacity="0.8">✦</text>
+          <text x="15" y="200" font-size="10" fill="#C9B1FF" opacity="0.8">✦</text>
+        </svg>
+      </div>
+
+      <!-- Hero text with typewriter -->
+      <div class="hero-text-block">
+        <h1 class="hero-heading" id="hero-heading"></h1>
+        <p class="hero-sub" id="hero-sub"></p>
+      </div>
+
+      <!-- CTA Button -->
+      <button class="glow-btn" id="hero-cta">
+        <span>Please pick up my call 💖</span>
+      </button>
+
+      <!-- Heart burst container -->
+      <div id="heart-burst"></div>
+    </div>
+
+    <!-- Scroll hint -->
+    <div class="scroll-hint">scroll down 💌</div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 2 — EMOTIONAL MESSAGE
+  ============================================================ -->
+  <section id="message-section">
+    <div class="section-label">💌 from my heart</div>
+    <div class="glass-card message-card">
+      <!-- Sad character on the side -->
+      <div class="sad-char-wrapper">
+        <svg viewBox="0 0 120 200" xmlns="http://www.w3.org/2000/svg" class="sad-char-svg">
+          <!-- Body -->
+          <ellipse cx="60" cy="155" rx="24" ry="30" fill="#B3D9F7" />
+          <!-- Neck -->
+          <rect x="53" y="125" width="14" height="16" rx="6" fill="#FDDDB0" />
+          <!-- Head -->
+          <circle cx="60" cy="108" r="28" fill="#FDDDB0" />
+          <!-- Hair -->
+          <ellipse cx="60" cy="85" rx="30" ry="14" fill="#4A3728" />
+          <path d="M32 90 Q24 105 28 122" stroke="#4A3728" stroke-width="9" fill="none" stroke-linecap="round" />
+          <path d="M88 90 Q96 105 92 122" stroke="#4A3728" stroke-width="9" fill="none" stroke-linecap="round" />
+          <path d="M32 87 Q60 70 88 87" fill="#4A3728" />
+          <!-- Messy hair -->
+          <path d="M47 76 Q49 67 54 73" stroke="#4A3728" stroke-width="4" fill="none" stroke-linecap="round" />
+          <!-- Very sad eyes -->
+          <ellipse cx="50" cy="107" rx="5" ry="6" fill="white" />
+          <ellipse cx="70" cy="107" rx="5" ry="6" fill="white" />
+          <circle cx="51" cy="109" r="3.5" fill="#5D4037" />
+          <circle cx="71" cy="109" r="3.5" fill="#5D4037" />
+          <circle cx="50" cy="107.5" r="1.2" fill="white" />
+          <circle cx="70" cy="107.5" r="1.2" fill="white" />
+          <!-- Sad brows -->
+          <path d="M44 99 Q50 103 56 99" stroke="#4A3728" stroke-width="2" fill="none" stroke-linecap="round" />
+          <path d="M64 99 Q70 103 76 99" stroke="#4A3728" stroke-width="2" fill="none" stroke-linecap="round" />
+          <!-- Very sad mouth -->
+          <path d="M49 123 Q60 118 71 123" stroke="#C0776A" stroke-width="2" fill="none" stroke-linecap="round" />
+          <!-- Cheeks -->
+          <ellipse cx="43" cy="115" rx="6" ry="3.5" fill="#FFB3C6" opacity="0.5" />
+          <ellipse cx="77" cy="115" rx="6" ry="3.5" fill="#FFB3C6" opacity="0.5" />
+          <!-- Animated tears -->
+          <ellipse cx="43" cy="122" rx="2.5" ry="4" fill="#AED6F1" opacity="0.9" class="tear-l" />
+          <ellipse cx="77" cy="122" rx="2.5" ry="4" fill="#AED6F1" opacity="0.9" class="tear-r" />
+          <!-- Arms hanging low (sad) -->
+          <path d="M36 148 Q28 160 30 175" stroke="#FDDDB0" stroke-width="10" fill="none" stroke-linecap="round" />
+          <path d="M84 148 Q92 160 90 175" stroke="#FDDDB0" stroke-width="10" fill="none" stroke-linecap="round" />
+          <!-- Tiny hearts floating from head (longing) -->
+          <text x="72" y="65" font-size="10" class="longing-h1" fill="#FF8FAB">💗</text>
+          <text x="55" y="52" font-size="8" class="longing-h2" fill="#FFB3C6">💕</text>
+        </svg>
+      </div>
+
+      <!-- The emotional message lines, each animated in -->
+      <div class="message-text-block">
+        <p class="msg-line" data-delay="0">Why are you not picking up my calls?</p>
+        <p class="msg-line" data-delay="300">Why are you ignoring me?</p>
+        <p class="msg-line" data-delay="600">Darling please… just talk to me. 🥺</p>
+        <p class="msg-line" data-delay="900">Yesterday somehow I managed to sleep,</p>
+        <p class="msg-line" data-delay="1200">but today I genuinely can't.</p>
+        <p class="msg-line" data-delay="1500">It's been 48 hours and we haven't even</p>
+        <p class="msg-line" data-delay="1800">talked <em>properly</em>. I miss you so badly.</p>
+        <p class="msg-line msg-signature" data-delay="2200">— your Dudu 💙</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 3 — MEMORY TIMELINE
+  ============================================================ -->
+  <section id="timeline-section">
+    <div class="section-label">🌸 our little story</div>
+    <h2 class="section-title">memories that live rent-free in my head</h2>
+    <div class="timeline-track">
+
+      <div class="mem-card" data-dir="left">
+        <div class="mem-icon">🌙</div>
+        <div class="mem-doodle-border"></div>
+        <h3>late night calls</h3>
+        <p>When neither of us wanted to hang up first… so we both just stayed silent, together.</p>
+        <div class="mem-hearts"><span>💗</span><span>💗</span></div>
+      </div>
+
+      <div class="mem-card" data-dir="right">
+        <div class="mem-icon">😂</div>
+        <div class="mem-doodle-border"></div>
+        <h3>random laughter</h3>
+        <p>Laughing at absolutely nothing, after the dinner, because everything was funnier with you.</p>
+        <div class="mem-hearts"><span>💕</span></div>
+      </div>
+
+      <div class="mem-card" data-dir="left">
+        <div class="mem-icon">😤</div>
+        <div class="mem-doodle-border"></div>
+        <h3>angry moments</h3>
+        <p>Even when we were annoyed, somehow we'd end up saying sorry first… usually me. 😅</p>
+        <div class="mem-hearts"><span>💗</span></div>
+      </div>
+
+      <div class="mem-card" data-dir="right">
+        <div class="mem-icon">🥊</div>
+        <div class="mem-doodle-border"></div>
+        <h3>cute little fights</h3>
+        <p>The ones that felt huge but we'd both be laughing about them by next morning.</p>
+        <div class="mem-hearts"><span>💞</span><span>💗</span></div>
+      </div>
+
+      <div class="mem-card" data-dir="left">
+        <div class="mem-icon">😴</div>
+        <div class="mem-doodle-border"></div>
+        <h3>sleepy conversations</h3>
+        <p>Half-asleep, making zero sense, but I'd rather be tired with you than rested without.</p>
+        <div class="mem-hearts"><span>💤</span><span>💗</span></div>
+      </div>
+
+      <div class="mem-card" data-dir="right">
+        <div class="mem-icon">🌛</div>
+        <div class="mem-doodle-border"></div>
+        <h3>"goodnight" texts</h3>
+        <p>That one last text before sleep, just two words that somehow made everything okay.</p>
+        <div class="mem-hearts"><span>🌸</span><span>💗</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 4 — REASONS TO FORGIVE
+  ============================================================ -->
+  <section id="reasons-section">
+    <div class="section-label">🙈 please hear me out</div>
+    <h2 class="section-title">reasons why you should forgive me</h2>
+    <p class="section-sub">(compiled by someone currently suffering)</p>
+    <div class="reasons-grid">
+
+      <div class="reason-card" style="--hue: #FFB3C6">
+        <div class="reason-num">01</div>
+        <div class="reason-emoji">😭</div>
+        <p>Because I am suffering and it's very very dramatic</p>
+      </div>
+
+      <div class="reason-card" style="--hue: #C9B1FF">
+        <div class="reason-num">02</div>
+        <div class="reason-emoji">😤</div>
+        <p>Because your angry face is cute but also sometimes i scare</p>
+      </div>
+
+      <div class="reason-card" style="--hue: #B3D9F7">
+        <div class="reason-num">03</div>
+        <div class="reason-emoji">🌙</div>
+        <p>Because I cannot survive another sleepless night, I am not built for this</p>
+      </div>
+
+      <div class="reason-card" style="--hue: #FFD6A5">
+        <div class="reason-num">04</div>
+        <div class="reason-emoji">🎧</div>
+        <p>Because I miss hearing your voice, it's literally my comfort sound</p>
+      </div>
+
+      <div class="reason-card" style="--hue: #CAFFBF">
+        <div class="reason-num">05</div>
+        <div class="reason-emoji">🌸</div>
+        <p>Because you're my favorite person and favorites deserve unlimited chances</p>
+      </div>
+
+      <div class="reason-card" style="--hue: #FFC6FF">
+        <div class="reason-num">06</div>
+        <div class="reason-emoji">🥺</div>
+        <p>Because that little "🥺" face I'm making rn is very real and very sincere</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 5 — CALL ME ASAP
+  ============================================================ -->
+  <section id="callme-section">
+    <div class="callme-bg-blur"></div>
+    <div class="callme-content">
+      <div class="phone-icon-wrap">
+        <div class="phone-ring-outer"></div>
+        <div class="phone-ring-inner"></div>
+        <div class="phone-emoji">📱</div>
+      </div>
+      <h2 class="callme-heading">PLEASE CALL ME ASAP 😭</h2>
+      <div class="heartbeat-bar">
+        <svg viewBox="0 0 300 60" xmlns="http://www.w3.org/2000/svg" class="heartbeat-svg">
+          <polyline points="0,30 40,30 55,5 70,55 85,30 120,30 135,15 150,45 165,30 200,30 215,8 230,52 245,30 300,30"
+            fill="none" stroke="#FF8FAB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <p class="callme-sub">I'm waiting for your reply…</p>
+      <p class="callme-sub2">and yes, I'm probably not sleeping tonight. at all. send help.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 6 — FINAL LOVE NOTE
+  ============================================================ -->
+  <section id="final-section">
+    <!-- Floating hearts in background -->
+    <div class="final-bg">
+      <span class="f-heart" style="--d:0s; left:10%; top:20%">💗</span>
+      <span class="f-heart" style="--d:2s; left:80%; top:30%">💕</span>
+      <span class="f-heart" style="--d:4s; left:50%; top:60%">💖</span>
+      <span class="f-heart" style="--d:1s; left:25%; top:80%">💗</span>
+      <span class="f-heart" style="--d:3s; left:70%; top:75%">💞</span>
+      <span class="f-star" style="--d:0.5s; left:15%; top:50%">✨</span>
+      <span class="f-star" style="--d:2.5s; left:85%; top:55%">✨</span>
+      <span class="f-star" style="--d:1.5s; left:60%; top:15%">⭐</span>
+    </div>
+
+    <!-- Hugging couple illustration -->
+    <div class="hug-illustration">
+      <svg viewBox="0 0 280 220" xmlns="http://www.w3.org/2000/svg" class="hug-svg">
+        <!-- Merged bodies in hug -->
+        <ellipse cx="140" cy="175" rx="58" ry="35" fill="#E8D5F0" />
+
+        <!-- Girl (left in hug) -->
+        <g class="hug-girl">
+          <ellipse cx="115" cy="158" rx="26" ry="32" fill="#F9C5D5" />
+          <rect x="108" y="128" width="12" height="16" rx="5" fill="#FDDDB0" />
+          <circle cx="114" cy="113" r="28" fill="#FDDDB0" />
+          <ellipse cx="114" cy="91" rx="30" ry="13" fill="#A0522D" />
+          <path d="M86 96 Q78 110 81 130" stroke="#A0522D" stroke-width="9" fill="none" stroke-linecap="round" />
+          <path d="M142 96 Q148 110 143 125" stroke="#A0522D" stroke-width="9" fill="none" stroke-linecap="round" />
+          <path d="M86 93 Q114 78 142 93" fill="#A0522D" />
+          <!-- Happy eyes (forgiven!) -->
+          <path d="M104 112 Q109 107 114 112" stroke="#5D4037" stroke-width="2.5" fill="none" stroke-linecap="round" />
+          <path d="M120 112 Q125 107 130 112" stroke="#5D4037" stroke-width="2.5" fill="none" stroke-linecap="round" />
+          <!-- Happy smile -->
+          <path d="M106 126 Q114 132 122 126" stroke="#E07070" stroke-width="2" fill="#FFB3C6" fill-opacity="0.4"
+            stroke-linecap="round" />
+          <ellipse cx="99" cy="120" rx="6" ry="3.5" fill="#FFB3C6" opacity="0.6" />
+          <ellipse cx="129" cy="120" rx="6" ry="3.5" fill="#FFB3C6" opacity="0.6" />
+          <!-- Arm around boy -->
+          <path d="M141 150 Q155 140 165 148" stroke="#FDDDB0" stroke-width="10" fill="none" stroke-linecap="round" />
+        </g>
+
+        <!-- Boy (right in hug) -->
+        <g class="hug-boy">
+          <ellipse cx="165" cy="158" rx="26" ry="32" fill="#B3D9F7" />
+          <rect x="158" y="128" width="12" height="16" rx="5" fill="#FDDDB0" />
+          <circle cx="164" cy="113" r="28" fill="#FDDDB0" />
+          <ellipse cx="164" cy="91" rx="30" ry="13" fill="#4A3728" />
+          <path d="M136 96 Q128 110 132 130" stroke="#4A3728" stroke-width="9" fill="none" stroke-linecap="round" />
+          <path d="M192 96 Q200 110 196 125" stroke="#4A3728" stroke-width="9" fill="none" stroke-linecap="round" />
+          <path d="M136 93 Q164 78 192 93" fill="#4A3728" />
+          <path d="M152 112 Q157 107 162 112" stroke="#4A3728" stroke-width="2.5" fill="none" stroke-linecap="round" />
+          <path d="M168 112 Q173 107 178 112" stroke="#4A3728" stroke-width="2.5" fill="none" stroke-linecap="round" />
+          <!-- Happy boy smile -->
+          <path d="M154 126 Q164 133 174 126" stroke="#C0776A" stroke-width="2" fill="#FFD6A5" fill-opacity="0.4"
+            stroke-linecap="round" />
+          <ellipse cx="148" cy="120" rx="6" ry="3.5" fill="#FFB3C6" opacity="0.5" />
+          <ellipse cx="180" cy="120" rx="6" ry="3.5" fill="#FFB3C6" opacity="0.5" />
+          <!-- Arm around girl -->
+          <path d="M137 150 Q125 140 115 148" stroke="#FDDDB0" stroke-width="10" fill="none" stroke-linecap="round" />
+        </g>
+
+        <!-- Big heart above them -->
+        <text x="118" y="72" font-size="38" class="big-heart-float">💖</text>
+
+        <!-- Stars around -->
+        <text x="50" y="90" font-size="14" fill="#FFD700">✨</text>
+        <text x="210" y="85" font-size="14" fill="#FFD700">✨</text>
+        <text x="30" y="160" font-size="11" fill="#FFB3C6">✦</text>
+        <text x="230" y="165" font-size="11" fill="#C9B1FF">✦</text>
+
+        <!-- Shadows -->
+        <ellipse cx="115" cy="210" rx="40" ry="7" fill="#E8B4C8" opacity="0.25" />
+        <ellipse cx="165" cy="210" rx="40" ry="7" fill="#B3D9F7" opacity="0.25" />
+      </svg>
+    </div>
+
+    <!-- Final message -->
+    <div class="final-text-block">
+      <h2 class="final-heading">I love you even when you're angry 💖</h2>
+      <p class="final-sub">Now stop ignoring me and call me.</p>
+      <p class="final-sub2">please. i'm begging. with all the hearts. 🥺💗</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer>
+    <p>made with 💗 by someone who misses you way too much</p>
+    <p class="footer-tiny">// written for my pilluuu, probably angry on me now, but definitely loves me💕</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
